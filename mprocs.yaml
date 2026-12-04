@@ -1,0 +1,5 @@
+procs:
+  api:
+    shell: "just api"
+  web:
+    shell: "just web"

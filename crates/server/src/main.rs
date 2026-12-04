@@ -3,5 +3,5 @@ use mail_core::add;
 fn main() {
     println!("Hello, world!");
     let sum: u64 = add(1, 2);
-    println!("res: {}", sum);
+    println!("result: {}", sum);
 }
