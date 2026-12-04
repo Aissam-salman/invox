@@ -1,21 +1,8 @@
-import { createSignal } from "solid-js";
-
 function App() {
-  const [count, setCount] = createSignal(0);
-
   return (
-    <>
-      <h1 class="text-4xl text-purple-950">INVOX</h1>
-      <button
-        type="button"
-        class="counter"
-        onClick={() => setCount((count) => count + 1)}
-      >
-        Count is {count()}
-      </button>
-      <div class="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <main class="grid min-h-screen place-items-center bg-zinc-950 text-zinc-100">
+      <h1 class="text-5xl font-bold tracking-tight">INVOX</h1>
+    </main>
   );
 }
 
