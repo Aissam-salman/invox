@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:19-alpine
+    restart: always
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    env_file: ".env"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "invox_user"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:
