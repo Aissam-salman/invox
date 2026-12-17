@@ -1,35 +1,20 @@
-# INBOX
+# invox
 
-Client mail modern, handle your mail with shortcut and ia
+> 🚧 **Work in progress.** The project has just started and is not usable yet.
 
-## stack
-- rust pour le backend
-- solidJS frontend
-- Postgres + Tantivy, SQlite WASM en local pour quasi 0 latence entre le click et l'action
+A mail client built for speed: driven from the keyboard, assisted by AI, with no perceptible delay between an action and its result.
 
-## Prerequisites
+## Goal
 
-| Tool | Version | Install (macOS) |
-|------|---------|-----------------|
-| Rust (rustup) | stable, >= 1.85 (edition 2024) | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh` |
-| Rust components | `clippy`, `rustfmt`, `rust-analyzer` | `rustup component add clippy rustfmt rust-analyzer` |
-| sqlx-cli | 0.9+ | `cargo install sqlx-cli --no-default-features --features rustls,postgres` |
-| Node.js | >= 22.12 | `brew install node` |
-| pnpm | 10+ | `corepack enable pnpm` or `brew install pnpm` |
-| Docker + Compose | Compose v2+ | Docker Desktop or OrbStack |
-| just | any recent | `brew install just` |
-| watchexec | 2+ | `brew install watchexec` |
-| mprocs | any recent | `brew install mprocs` |
+Mail clients make you wait: for the list to refresh, for a message to open, for an archive to go through. invox aims to remove that wait.
 
-## Getting started
+- **Instant**: the interface reads from a local database and updates first, then syncs with the server. Target: archiving a mail in under 16 ms, opening a thread in under 50 ms.
+- **Keyboard first**: read, archive, reply and search without touching the mouse.
+- **Works offline**: actions are queued locally and sent when the connection comes back.
+- **AI where it helps**: to handle mail faster, running on the server rather than in the browser.
 
-```sh
-cp .env.example .env   # then edit the values if needed
-(cd web && pnpm install)
-just dev               # starts Postgres, the Rust API (auto-reload) and Vite
-```
+## Planned stack
 
-- Front: `http://localhost:$PORT_FRONTEND` (`/api` is proxied to the Rust server)
-- `just` lists every recipe; run `just check` (format, lint, tests, typecheck)
-  before committing.
+Rust, SolidJS, PostgreSQL, Tantivy for search, and SQLite (WASM) in the browser.
 
+Development setup: [docs/setup.md](docs/setup.md)
